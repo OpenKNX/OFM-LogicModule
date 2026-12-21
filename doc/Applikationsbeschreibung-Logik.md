@@ -80,6 +80,10 @@ Eine Übersicht über die verfügbaren Konfigurationsseiten und Links zur jeweil
 
 Im folgenden werden Änderungen an dem Dokument erfasst, damit man nicht immer das Gesamtdokument lesen muss, um Neuerungen zu erfahren.
 
+21.12.2026: Firmware 4.5.2, Applikation 4.5:
+
+* FIX: Wenn bei der Kanalauswahl eine Lücke bei den Kanälen gelassen wurde, wurden die Werte aller nachfolgenden Logikkanaleingänge nicht korrekt für den Neustart gespeichert
+
 25.11.2026: Firmware 4.5.1, Applikation 4.5:
 
 * HOTFIX: Die Verwendung des Hardware-Pins A0 im Logikmodul hatte Seiteneffekte auf dem RP2040 und ESP32. Das Logikmodul ist jetzt wieder Hardware-Frei.
