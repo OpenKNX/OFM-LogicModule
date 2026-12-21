@@ -280,8 +280,8 @@ class LogicChannel : public OpenKNX::Channel
     void restore();
     void restore(uint8_t iIOIndex);
     void save();
-    void saveKoDpt(uint8_t iIOIndex);
-    void saveKoValue(uint8_t iIOIndex);
+    uint8_t saveKoDpt(uint8_t iIOIndex);
+    void saveKoValue(uint8_t iIOIndex, uint8_t *eValue);
 
     void prepareChannel();
     void prepareInternalInput(uint8_t iIOindex, uint16_t iParamIndex);

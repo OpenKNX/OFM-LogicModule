@@ -2319,20 +2319,31 @@ void LogicChannel::restore(uint8_t iIOIndex)
 
 void LogicChannel::saveEmpty()
 {
+    // Input 1
+    openknx.flash.writeByte(0xFF); // empty DPT
+    openknx.flash.writeInt(0x0); // 4 bytes
+    // Input 2
     openknx.flash.writeByte(0xFF); // empty DPT
     openknx.flash.writeInt(0x0); // 4 bytes
 }
 
 void LogicChannel::save()
 {
-    saveKoDpt(IO_Input1);
-    saveKoValue(IO_Input1);
+    uint8_t lValue[4];
+    PT_LogicDpt lDpt = (PT_LogicDpt)saveKoDpt(IO_Input1);
+    saveKoValue(IO_Input1, lValue);
 
-    saveKoDpt(IO_Input2);
-    saveKoValue(IO_Input2);
+    if ((uint8_t)lDpt < 0xFF)
+        logInfoP("      Input1:  DPT: %s  DATA: %02X %02X %02X %02X", Logic::toString(lDpt), lValue[0], lValue[1], lValue[2], lValue[3]);
+
+    lDpt = (PT_LogicDpt)saveKoDpt(IO_Input2);
+    saveKoValue(IO_Input2, lValue);
+
+    if ((uint8_t)lDpt < 0xFF)
+        logInfoP("      Input2:  DPT: %s  DATA: %02X %02X %02X %02X", Logic::toString(lDpt), lValue[0], lValue[1], lValue[2], lValue[3]);
 }
 
-void LogicChannel::saveKoDpt(uint8_t iIOIndex)
+uint8_t LogicChannel::saveKoDpt(uint8_t iIOIndex)
 {
     uint8_t lDpt = 0xFF;
     if (isInputActive(iIOIndex) && isInputValid(iIOIndex))
@@ -2348,11 +2359,16 @@ void LogicChannel::saveKoDpt(uint8_t iIOIndex)
 
     // logInfoP("%02X ", lDpt);
     openknx.flash.writeByte(lDpt);
+    return lDpt;
 }
 
-void LogicChannel::saveKoValue(uint8_t iIOIndex)
+void LogicChannel::saveKoValue(uint8_t iIOIndex, uint8_t *eValue)
 {
     GroupObject *lKo = getKo(iIOIndex);
+    eValue[0] = 0;
+    eValue[1] = 0;
+    eValue[2] = 0;
+    eValue[3] = 0;
     if (lKo->valueSize() > 4)
     {
         openknx.flash.writeInt(0x0); // 4 bytes
@@ -2360,6 +2376,8 @@ void LogicChannel::saveKoValue(uint8_t iIOIndex)
     }
 
     openknx.flash.write(lKo->valueRef(), lKo->valueSize());
+    for (uint8_t lIndex = 0; lIndex < lKo->valueSize(); lIndex++)
+        eValue[lIndex]=lKo->valueRef()[lIndex];
     openknx.flash.write((uint8_t)0x0, (4 - lKo->valueSize()));
 }
 
@@ -2392,7 +2410,7 @@ void LogicChannel::prepareChannel()
         else
         {
             // timer implementation, timer is on ext input 2
-            pValidActiveIO |= BIT_EXT_INPUT_2 >> 4;
+            pValidActiveIO |= BIT_EXT_INPUT_2 << 4;
             startStartup();
         }
     }
@@ -2461,7 +2479,7 @@ void LogicChannel::prepareChannel()
                         // for Formulas, we initialize the KO, too
                         // lKo->commFlag(Ok);
                         // lKo->value(true, getKoDPT(IO_Input1));
-                        processInput(IO_Input2);
+                        processInput(IO_Input1);
                         break;
 
                     default:
@@ -2517,7 +2535,8 @@ void LogicChannel::prepareChannel()
                         pValidActiveIO |= BIT_EXT_INPUT_2;
                         // for Formulas, we initialize the KO, too
                         // lKo->commFlag(Ok);
-                        lKo->value(false, getKoDPT(IO_Input2));
+                        // lKo->value(false, getKoDPT(IO_Input2));
+                        processInput(IO_Input2);
                         break;
 
                     case PT_InputDefault::On:
@@ -2527,7 +2546,8 @@ void LogicChannel::prepareChannel()
                         pValidActiveIO |= BIT_EXT_INPUT_2;
                         // for Formulas, we initialize the KO, too
                         // lKo->commFlag(Ok);
-                        lKo->value(true, getKoDPT(IO_Input2));
+                        // lKo->value(true, getKoDPT(IO_Input2));
+                        processInput(IO_Input2);
                         break;
 
                     default:
