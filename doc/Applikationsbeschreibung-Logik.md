@@ -42,12 +42,13 @@ Eine Übersicht über die verfügbaren Konfigurationsseiten und Links zur jeweil
 
 ### ETS Konfiguration
 
-* **+ [ Allgemein](#allgemein)**
 * **+ Logiken**
-  * [**+ Dokumentation**](#dokumentation)
-  * **Urlaub/Feiertage**
+  * **[ Allgemein](#allgemein)**
     * [Urlaub](#urlaub)
     * [Feiertage](#feiertage)
+  * **Benutzerformeln**
+  * **Übersicht interne Verknüpfungen**
+  * [**Kanalauswahl**](#kanalauswahl)
   * [**+ Logik n: ...** (n=1 bis 99)](#logik-n)
     * [Kanaldefinition](#kanaldefinition)
     * [Eingänge](#eingänge)
@@ -61,13 +62,14 @@ Eine Übersicht über die verfügbaren Konfigurationsseiten und Links zur jeweil
     * [**Schaltzeiten: ...** (Zeitschaltuhr)](#schaltzeiten-unbenannt)
       * [Tagesschaltuhr](#schaltzeitpunkte-tagesschaltuhr)
       * [Jahresschaltuhr](#schaltzeitpunkte-jahresschaltuhr)
-    * [**Ausgang: ...**](#ausgang)
+    * **Signalverarbeitung**
       * [Treppenlicht](#treppenlicht)
       * [Ein-/Ausschaltverzögerung](#ein-ausschaltverzögerung)
       * [Wiederholungsfilter](#wiederholungsfilter)
       * [Zyklisch senden](#zyklisch-senden)
       * [Interne Eingänge](#interne-eingänge-1)
-      * [Wert für Ausgang](#wert-für-ausgang)
+    * [**Ausgang: ...**](#ausgang)
+      * [Wert für EIN/AUS](#wert-für-ausgang)
         * [ReadRequest senden](#ja---readrequest-senden)
         * [Gerät zurücksetzen senden](#ja---ger%C3%A4t-zur%C3%BCcksetzen-senden)
           * [Physikalische Adresse](#physikalische-adresse)
